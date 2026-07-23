@@ -17,7 +17,7 @@ export function HotelAmenities({ amenities, className = "" }: HotelAmenitiesProp
   return (
     <section className={`py-8 ${className}`}>
       <h2 className="text-xl font-bold text-gray-900 mb-6 px-2">
-        Amenities
+         list of your Amenities
       </h2>
       
       {/* 

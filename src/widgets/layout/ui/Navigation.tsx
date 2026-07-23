@@ -1,12 +1,26 @@
-'use client';
+export const dynamic = 'force-dynamic'; // 👈 این خط رو اضافه کن
 
 import Link from 'next/link';
 
-import { useAuthStore } from '@/entities/session/useAuthStore';
+import { fetchMyHotel } from '@/features/create-hotel/Api/fetchMyHotel';
 import Logo from '@/shared/ui/Logo';
+import { getServerUser } from '@/shared/utils/getServerUser';
 
-export default function Navigation() {
-  const { isAuthenticated } = useAuthStore();
+import AuthButton from './AuthButton';
+
+export default async function Navigation() {
+  let hasHotel = false;
+  let isOwner = false;
+
+  const user = await getServerUser();
+  // ۲. بررسی وضعیت هتل اگه کاربر Owner بود
+  if (user) {
+    isOwner = user.role?.toLowerCase() === 'host';
+    if (isOwner) {
+      const hotelData = await fetchMyHotel(user.userId, user.token);
+      hasHotel = !!hotelData;
+    }
+  }
 
   return (
     <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
@@ -25,28 +39,19 @@ export default function Navigation() {
             </li>
             <li className="hover:text-blue-600 transition-colors cursor-pointer">Destinations</li>
             <li className="hover:text-blue-600 transition-colors cursor-pointer">
-              Add your property
+              {isOwner && hasHotel ? (
+                <Link href="/dashboard" prefetch={false}>
+                  My Dashboard
+                </Link>
+              ) : (
+                <Link href="/dashboard/register-host" prefetch={false}>
+                  Add your property
+                </Link>
+              )}
             </li>
           </ul>
 
-          {/* استفاده از Link به جای Button و Modal */}
-          {isAuthenticated ? (
-            <Link
-              href="/my-reservations"
-              prefetch={false}
-              className="px-6 py-2.5 rounded-full text-white font-semibold bg-blue-600 hover:bg-blue-700 transition-all duration-300"
-            >
-              My Reservations
-            </Link>
-          ) : (
-            <Link
-              href="/sign-in"
-              prefetch={false}
-              className="px-6 py-2.5 rounded-full text-white font-semibold bg-blue-600 hover:bg-blue-700 transition-all duration-300"
-            >
-              Sign In
-            </Link>
-          )}
+          <AuthButton />
         </div>
       </div>
     </nav>

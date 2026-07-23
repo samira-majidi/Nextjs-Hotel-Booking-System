@@ -13,12 +13,11 @@ export async function fetchRoomsByHotelId(
     limit: limit.toString(),
   });
 
-  // فرض می‌کنیم روت کنترلر اصلی در بک‌اند 'rooms' باشه 
-  // (طبق کد NestJS شما: /rooms/hotel/:hotelId)
+
   const targetUrl = `${API_URL}/rooms/hotel/${hotelId}?${queryParams.toString()}`;
 
   const res = await fetch(targetUrl, {
-    cache: 'no-store', // چون ممکنه وضعیت اتاق‌ها (پر/خالی) مدام عوض بشه
+    cache: 'no-store',
   });
 
   if (!res.ok) {

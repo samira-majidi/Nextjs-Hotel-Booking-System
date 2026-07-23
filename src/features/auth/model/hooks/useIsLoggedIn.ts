@@ -11,20 +11,25 @@ function getCookie(name: string) {
 }
 
 export function useIsLoggedIn() {
-  const [isLoggedIn] = useState(() => {
-    if (typeof window === "undefined") return false;
+  
+  const [authState] = useState(() => {
+    if (typeof window === "undefined") return { isLoggedIn: false, role: null };
 
     const authStorage = getCookie("auth-storage");
 
-    if (!authStorage) return false;
+    if (!authStorage) return { isLoggedIn: false, role: null };
 
     try {
       const parsed = JSON.parse(authStorage);
-      return parsed?.state?.isAuthenticated === true;
+      return {
+        isLoggedIn: parsed?.state?.isAuthenticated === true,
+        role: parsed?.state?.user?.role || null
+      };
     } catch {
-      return false;
+      return { isLoggedIn: false, role: null };
     }
   });
 
-  return isLoggedIn;
+
+  return authState;
 }

@@ -6,7 +6,7 @@ import { Amenities } from '../model/types';
 interface HotelInfoProps {
   name: string;
   stars: number;
-  amenities: Amenities[];
+  amenities?: Amenities[];
 }
 
 export function HotelInfo({ name, stars, amenities = [] }: HotelInfoProps) {

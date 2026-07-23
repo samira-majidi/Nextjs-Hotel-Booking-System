@@ -2,7 +2,7 @@ import { API_URL } from '@/shared/config/env';
 
 export const fetchCitiesFromApi = async () => {
   const res = await fetch(`${API_URL}/city`, { 
-    // کش ۲۴ ساعته ($86400$ ثانیه) + تگ برای Revalidation دستی 🚀
+
     next: { tags: ['cities-collection'], revalidate: 86400 } 
   });
   

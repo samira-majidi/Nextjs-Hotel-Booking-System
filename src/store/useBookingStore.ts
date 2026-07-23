@@ -44,7 +44,7 @@ export interface BookingState {
 export const useBookingStore = create<BookingState>()(
   persist(
     (set) => ({
-      // مقادیر اولیه رزرو
+
       hotelId: null,
       roomId: null,
       checkIn: null,
@@ -63,7 +63,7 @@ export const useBookingStore = create<BookingState>()(
 
       setHasHydrated: (state) => set({ _hasHydrated: state }),
 
-      // ✨ اینجا رو ببین! ✨
+   
       setBookingDetails: (details) => set((state) => ({
         ...state,
         hotelId: details.hotelId,
@@ -74,7 +74,7 @@ export const useBookingStore = create<BookingState>()(
         ...(details.hotelName !== undefined && { hotelName: details.hotelName }),
         ...(details.roomName !== undefined && { roomName: details.roomName }),
         ...(details.roomNumber !== undefined && { roomNumber: details.roomNumber }),
-        reservationId: null, // 👈 جادو اینجا اتفاق میفته! هر بار جزئیات عوض بشه، رزرو قبلی پاک میشه
+        reservationId: null, 
       })),
       
       setReservationId: (id) => set({ reservationId: id }),
